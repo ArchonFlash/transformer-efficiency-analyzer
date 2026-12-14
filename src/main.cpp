@@ -1,6 +1,9 @@
 #include <iostream>
 #include <string>
 #include "../include/httplib.h"
+#ifdef _WIN32
+#include <shellapi.h>
+#endif
 #include "../include/transformer_core.hpp"
 #include "../include/validator.hpp"
 #include "../include/svg_plotter.hpp"
@@ -103,14 +106,23 @@ int main() {
         res.set_content(renderDashboard(userIn, &out, curveSVG, regSVG, lossSVG, ""), "text/html");
     });
 
+    if (!svr.bind_to_port("0.0.0.0", 8080)) {
+        std::cerr << "  [ERROR] Port 8080 is already in use. Close any existing instance and retry.\n";
+        return 1;
+    }
+
     std::cout << "============================================================\n";
     std::cout << "  TRANSFORMER EFFICIENCY ANALYZER\n";
     std::cout << "============================================================\n";
     std::cout << "  [OK] Server running successfully!\n";
-    std::cout << "  [URL] Open in your browser: http://localhost:8080\n";
+    std::cout << "  [URL] Launching in your browser: http://localhost:8080\n";
     std::cout << "  [EXIT] Press Ctrl+C in this terminal window to stop.\n";
     std::cout << "============================================================\n";
 
-    svr.listen("0.0.0.0", 8080);
+#ifdef _WIN32
+    ShellExecuteA(nullptr, "open", "http://localhost:8080", nullptr, nullptr, SW_SHOWNORMAL);
+#endif
+
+    svr.listen_after_bind();
     return 0;
 }
