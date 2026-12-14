@@ -8,9 +8,11 @@
 // ============================================================================
 
 std::string renderDashboard(
-    const TransformerInputs& in, 
-    const TransformerOutputs* out, 
-    const std::string& curveSVG, 
-    const std::string& lossSVG, 
+    const TransformerInputs& in,
+    const TransformerOutputs* out,
+    const std::string& curveSVG,
+    const std::string& regulationSVG,
+    const std::string& lossSVG,
+    const std::string& activePreset = "dist50",
     const std::string& errorMsg = ""
 );
